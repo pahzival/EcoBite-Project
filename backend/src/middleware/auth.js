@@ -1,0 +1,3 @@
+import jwt from 'jsonwebtoken';import {pool} from '../config/db.js';
+export async function requireAuth(req,res,next){try{const t=req.headers.authorization?.startsWith('Bearer ')?req.headers.authorization.slice(7):null;if(!t)throw Error();const p=jwt.verify(t,process.env.JWT_SECRET);const [u]=await pool.execute('SELECT id,name,email,role FROM users WHERE id=? AND is_active=1',[p.sub]);if(!u.length)throw Error();req.user=u[0];next()}catch{res.status(401).json({success:false,error:{message:'Authentication required'}})}}
+export function requireAdmin(req,res,next){if(req.user?.role==='admin')return next();res.status(403).json({success:false,error:{message:'Admin access required'}})}

@@ -1,0 +1,16 @@
+openapi: 3.0.3
+info: {title: EcoBite API, version: 1.0.0}
+servers: [{url: http://localhost:3000/api/v1}]
+components:
+  securitySchemes:
+    bearerAuth: {type: http, scheme: bearer, bearerFormat: JWT}
+paths:
+  /auth/register: {post: {summary: Register, responses: {"201": {description: Created}}}}
+  /auth/login: {post: {summary: Login, responses: {"200": {description: JWT returned}}}}
+  /auth/me: {get: {security: [{bearerAuth: []}], summary: Current user, responses: {"200": {description: User}}}}
+  /foods/barcode/{barcode}: {get: {summary: Look up barcode, responses: {"200": {description: Food nutrition}}}}
+  /foods/search: {get: {summary: Search saved foods, responses: {"200": {description: Results}}}}
+  /diary: {get: {security: [{bearerAuth: []}], summary: List own diary, responses: {"200": {description: Entries}}}, post: {security: [{bearerAuth: []}], summary: Add diary entry, responses: {"201": {description: Created}}}}
+  /diary/{id}: {delete: {security: [{bearerAuth: []}], summary: Delete own entry, responses: {"200": {description: Deleted}}}}
+  /ai/explain: {post: {summary: Explain nutrition data, responses: {"200": {description: AI explanation or fallback}}}}
+  /admin/foods: {post: {security: [{bearerAuth: []}], summary: Add food record, responses: {"201": {description: Created}}}}
